@@ -13,6 +13,14 @@ python -m http.server 8080
 - Minimal but premium presentation
 - The page should feel intentional, controlled, and cinematic
 
+## Current Aesthetic (overrides older notes below where they conflict)
+- Opium / Destroy Lonely mood: nonchalant over designed
+- Pure black and pure white; grey only as white at lower strength
+- Flat: no glass, no gradients, no soft shadows, corners ~2px
+- Intro footage in black and white, visible film grain
+- Header is just type (no bar, no capsule), inverts over light content
+- Buttons and tiles are outlines that invert to white on hover/press
+
 ## Overall Brand / Mood
 - Very dark, moody, restrained visual language
 - Crystal Castles-adjacent feeling
@@ -25,11 +33,10 @@ python -m http.server 8080
 - UI should feel modern, but not try-hard
 
 ## Current Typography Direction
-- Main UI/body/headings/brand: **Geist**
-- Micro-labels, navigation, section labels, specs, metadata: **Geist Mono**
-- Mono labels give the "archive / index" feel without decoration
-- Typography should stay modern, clean, and neutral
-- CAPS should be used selectively, not everywhere
+- One font: **Geist**
+- One voice for everything small: white caps, ~11px, weight 500, tracking 0.08em (name, nav, labels, buttons, formats, footer)
+- Normal case only where it is read: license names, prices, values, contract text
+- No mono font, no section numbering
 
 ## CAPS vs Normal Case Direction
 Use CAPS only for:

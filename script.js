@@ -363,17 +363,6 @@ window.addEventListener(
   { passive: true }
 );
 
-/* Soft light on the social tiles that follows the pointer (mouse/trackpad only) */
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.querySelectorAll(".elsewhere-icon").forEach((icon) => {
-    icon.addEventListener("pointermove", (event) => {
-      const rect = icon.getBoundingClientRect();
-      icon.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-      icon.style.setProperty("--my", `${event.clientY - rect.top}px`);
-    });
-  });
-}
-
 /* Player: show a quiet skeleton until the store has loaded */
 const playerInner = document.getElementById("playerInner");
 const playerFrame = document.getElementById("playerFrame");
