@@ -55,7 +55,7 @@ function enterSite() {
     return;
   }
 
-  // hard cut: one bright frame, jump while it covers the screen, let it decay
+  // dip to black, jump while the screen is dark, come up on the store
   body.classList.add("cutting");
 
   setTimeout(() => {
@@ -64,7 +64,7 @@ function enterSite() {
     updateHeaderVisibility();
     body.classList.remove("cutting");
     entering = false;
-  }, 80);
+  }, 240);
 }
 
 function goToPlayer(event) {

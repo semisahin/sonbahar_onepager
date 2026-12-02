@@ -352,20 +352,20 @@ body.entering .wordmark{
   transition:opacity .25s var(--ease);
 }
 
-/* The entrance is a cut, not a fade: one bright frame, then the store */
+/* The entrance dips to black: out of the footage, into the store */
 .cut{
   position:fixed;
   inset:0;
   z-index:150;
-  background:#fff;
+  background:#000;
   opacity:0;
   pointer-events:none;
-  transition:opacity .5s var(--ease-out);
+  transition:opacity .6s var(--ease-out);
 }
 
 body.cutting .cut{
-  opacity:.92;
-  transition:none;
+  opacity:1;
+  transition:opacity .22s var(--ease);
 }
 
 /* As you scroll away, the footage sinks back */
