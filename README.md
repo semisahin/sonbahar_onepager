@@ -52,7 +52,7 @@ Reason:
 
 ## Above the Fold
 - The page starts with a full-screen video
-- The name sits small, lowercase and pure white in the bottom-left corner of the intro: offhand, present, not performed (no logo, no tagline)
+- The name sits small, in caps and pure white in the bottom-left corner of the intro: offhand, present, not performed (no logo, no tagline)
 - No visible navigation on initial load
 - No text-heavy overlay on the opening screen
 - No "Beats", "Catalog", or similar labels visible at first
