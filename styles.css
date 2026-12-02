@@ -258,9 +258,87 @@ body.video-ready .intro video{
   pointer-events:none;
 }
 
+/* Giant cropped wordmark — the name carries the opening frame */
+.intro-wordmark{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:4;
+  display:flex;
+  justify-content:center;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+
+.wordmark{
+  position:relative;
+  display:block;
+  font-size:clamp(56px, 17.2vw, 270px);
+  font-weight:600;
+  line-height:.78;
+  letter-spacing:-0.055em;
+  /* trailing tracking would push it off-center */
+  margin-right:-0.055em;
+  /* crop the bottom of the letters at the frame edge */
+  margin-bottom:-0.07em;
+  white-space:nowrap;
+  color:transparent;
+  background:linear-gradient(to bottom, rgba(238,240,243,0.34) 0%, rgba(238,240,243,0.1) 55%, rgba(238,240,243,0) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  opacity:0;
+  transform:translateY(18%);
+  animation:wordmarkIn 2.4s var(--ease-soft) 1s forwards;
+  transition:opacity .4s var(--ease), transform .6s var(--ease);
+}
+
+@keyframes wordmarkIn{
+  to{ opacity:1; transform:none; }
+}
+
+/* Rare, short, monochrome slice glitch — a nod, not a gimmick */
+.wordmark::before,
+.wordmark::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:transparent;
+  background:inherit;
+  -webkit-background-clip:text;
+  background-clip:text;
+  opacity:0;
+  animation:glitchSlice 9s steps(1, end) 4s infinite;
+}
+
+.wordmark::after{
+  animation-name:glitchSliceAlt;
+  animation-delay:4.06s;
+}
+
+@keyframes glitchSlice{
+  0%, 100%{ opacity:0; transform:none; clip-path:inset(0 0 0 0); }
+  1%{ opacity:1; transform:translateX(-0.035em); clip-path:inset(18% 0 58% 0); }
+  1.6%{ opacity:1; transform:translateX(0.02em); clip-path:inset(62% 0 12% 0); }
+  2.2%{ opacity:0; transform:none; }
+}
+
+@keyframes glitchSliceAlt{
+  0%, 100%{ opacity:0; transform:none; clip-path:inset(0 0 0 0); }
+  1%{ opacity:.8; transform:translateX(0.03em); clip-path:inset(40% 0 38% 0); }
+  1.5%{ opacity:0; transform:none; }
+}
+
+body.entering .wordmark{
+  animation:none;
+  opacity:0;
+  transform:translateY(12%);
+}
+
 .intro-center{
   position:relative;
-  z-index:4;
+  z-index:5;
   min-height:100vh;
   min-height:100svh;
   display:flex;

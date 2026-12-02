@@ -52,14 +52,14 @@ Reason:
 
 ## Above the Fold
 - The page starts with a full-screen video
-- No visible site name on initial load
+- The name is present as a giant cropped wordmark at the bottom edge, fading into the video (no logo, no tagline)
 - No visible navigation on initial load
 - No text-heavy overlay on the opening screen
 - No "Beats", "Catalog", or similar labels visible at first
 - The opening screen should feel empty, deliberate, and cinematic
-- Scroll is intentionally locked on the intro screen at first
-- The user should not scroll into the site immediately
-- The main entry interaction is the centered down-arrow
+- The intro does not scroll freely: any downward gesture (swipe, wheel, arrow key, space) plays the same entrance as the arrow
+- The centered down-arrow stays the visible invitation
+- Never make a swipe feel "dead" on mobile
 
 ## Current Intro Direction
 - Current opener text: **ARCHIVE**

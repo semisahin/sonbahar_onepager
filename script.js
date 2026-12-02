@@ -38,47 +38,61 @@ function unlockIntro() {
   updateHeaderVisibility();
 }
 
-function goToPlayer(event) {
-  event.preventDefault();
+let entering = false;
 
+/* One way in: the arrow, a swipe, the wheel or a key all play the same entrance */
+function enterSite() {
+  if (introUnlocked || entering) return;
+  entering = true;
   body.classList.add("entering");
 
   setTimeout(() => {
     unlockIntro();
-    const target = document.getElementById("player");
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("player").scrollIntoView({ behavior: "smooth", block: "start" });
 
-    setTimeout(() => body.classList.remove("entering"), 650);
+    setTimeout(() => {
+      body.classList.remove("entering");
+      entering = false;
+    }, 650);
   }, 140);
 }
 
-function preventIfLocked(event) {
-  if (introUnlocked) return;
+function goToPlayer(event) {
+  event.preventDefault();
+  enterSite();
+}
 
-  const actuallyAtIntro = window.scrollY < Math.max(40, window.innerHeight * 0.15);
-  if (actuallyAtIntro) {
-    event.preventDefault();
+function onIntroWheel(event) {
+  if (introUnlocked) return;
+  event.preventDefault();
+  if (event.deltaY > 8) enterSite();
+}
+
+let touchStartY = null;
+
+function onIntroTouchStart(event) {
+  touchStartY = event.touches[0].clientY;
+}
+
+function onIntroTouchMove(event) {
+  if (introUnlocked) return;
+  event.preventDefault();
+  if (touchStartY !== null && touchStartY - event.touches[0].clientY > 24) {
+    touchStartY = null;
+    enterSite();
   }
 }
 
-function preventKeysIfLocked(event) {
+function onIntroKey(event) {
   if (introUnlocked) return;
 
-  const actuallyAtIntro = window.scrollY < Math.max(40, window.innerHeight * 0.15);
-  if (!actuallyAtIntro) return;
+  const enterKeys = ["ArrowDown", "PageDown", " ", "Spacebar", "Enter"];
+  const holdKeys = ["ArrowUp", "PageUp", "Home", "End"];
 
-  const blockedKeys = [
-    "ArrowDown",
-    "ArrowUp",
-    "PageDown",
-    "PageUp",
-    "Home",
-    "End",
-    " ",
-    "Spacebar"
-  ];
-
-  if (blockedKeys.includes(event.key)) {
+  if (enterKeys.includes(event.key) && event.target === document.body) {
+    event.preventDefault();
+    enterSite();
+  } else if (holdKeys.includes(event.key)) {
     event.preventDefault();
   }
 }
@@ -286,9 +300,10 @@ window.addEventListener("load", () => {
 
 enterArrow.addEventListener("click", goToPlayer);
 
-window.addEventListener("wheel", preventIfLocked, { passive: false });
-window.addEventListener("touchmove", preventIfLocked, { passive: false });
-window.addEventListener("keydown", preventKeysIfLocked, { passive: false });
+window.addEventListener("wheel", onIntroWheel, { passive: false });
+window.addEventListener("touchstart", onIntroTouchStart, { passive: true });
+window.addEventListener("touchmove", onIntroTouchMove, { passive: false });
+window.addEventListener("keydown", onIntroKey);
 window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
 
 updateHeaderVisibility();
