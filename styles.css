@@ -657,6 +657,48 @@ section{
   }
 }
 
+/* Stills — three small own photos beside the links, quiet until touched
+   ========================================================================== */
+
+.elsewhere-body{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.stills{
+  display:flex;
+  gap:6px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+.stills li{
+  width:92px;
+  aspect-ratio:3 / 4;
+  overflow:hidden;
+  border-radius:var(--r);
+  background:#0a0a0a;
+}
+
+.stills img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.55);
+  transition:filter .6s var(--ease-soft), transform 1.2s var(--ease-soft);
+}
+
+@media (hover:hover){
+  .stills li:hover img{
+    filter:brightness(1);
+    transform:scale(1.04);
+  }
+}
+
 /* Elsewhere — flat icon tiles that invert
    ========================================================================== */
 
@@ -759,9 +801,11 @@ section{
 .reveal-ready [data-reveal].is-visible{ opacity:1; }
 
 .reveal-ready .license-grid[data-reveal],
+.reveal-ready .stills[data-reveal],
 .reveal-ready .elsewhere-links[data-reveal]{ opacity:1; }
 
 .reveal-ready .license-grid[data-reveal] .license-card,
+.reveal-ready .stills[data-reveal] li,
 .reveal-ready .elsewhere-links[data-reveal] li{
   opacity:0;
   transition:
@@ -770,6 +814,7 @@ section{
 }
 
 .reveal-ready .license-grid[data-reveal].is-visible .license-card,
+.reveal-ready .stills[data-reveal].is-visible li,
 .reveal-ready .elsewhere-links[data-reveal].is-visible li{ opacity:1; }
 
 /* Modal
@@ -991,6 +1036,13 @@ section{
   }
 
   .license-price{ font-size:36px; }
+
+  /* Stills sit under the links, still small */
+  .elsewhere-body{ flex-direction:column; align-items:stretch; gap:28px; }
+
+  .stills li{ width:76px; }
+
+  .stills img{ filter:brightness(.7); }
 
   /* Elsewhere: four tiles across the width */
   .elsewhere{ padding-bottom:48px; }

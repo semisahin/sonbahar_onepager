@@ -24,6 +24,7 @@ python -m http.server 8080
 - Entering is a dip to black (~0.2s), a jump, and the store coming up out of black; no smooth scroll. A white flash was tried and rejected as forced. Reduced-motion users get a plain jump
 - The intro video has an audio track, but the site stays silent (decided: no sound toggle)
 - License cards stay as they are (decided: no comparison table)
+- Imagery: only the producer's own photos, never saved Pinterest pins (pinning gives no rights). Three small, dimmed B/W stills sit right of the Elsewhere links (under them on phones) and come up on hover. No captions, nothing full-bleed. Sources live in git-ignored `pictures1/`; web copies in `assets/img/`
 
 ## Overall Brand / Mood
 - Very dark, moody, restrained visual language
