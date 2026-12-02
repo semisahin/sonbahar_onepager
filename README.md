@@ -52,7 +52,7 @@ Reason:
 
 ## Above the Fold
 - The page starts with a full-screen video
-- The name is present as a giant cropped wordmark at the bottom edge, fading into the video (no logo, no tagline)
+- The name is present as a giant lowercase wordmark: heavy, translucent, every letter its own grey and slightly off the baseline, a torn seam through the "h", stacked "son / bahar" on phones (no logo, no tagline)
 - No visible navigation on initial load
 - No text-heavy overlay on the opening screen
 - No "Beats", "Catalog", or similar labels visible at first

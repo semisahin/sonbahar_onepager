@@ -258,82 +258,83 @@ body.video-ready .intro video{
   pointer-events:none;
 }
 
-/* Giant cropped wordmark — the name carries the opening frame */
+/* Giant wordmark — translucent, heavy, set down casually over the footage.
+   Every letter has its own tone and sits a little off the line. */
 .intro-wordmark{
   position:absolute;
   left:0;
   right:0;
-  bottom:0;
+  bottom:clamp(40px, 9vh, 110px);
   z-index:4;
   display:flex;
   justify-content:center;
-  overflow:hidden;
   pointer-events:none;
   user-select:none;
 }
 
 .wordmark{
-  position:relative;
-  display:block;
-  font-size:clamp(56px, 17.2vw, 270px);
-  font-weight:600;
-  line-height:.78;
-  letter-spacing:-0.055em;
-  /* trailing tracking would push it off-center */
-  margin-right:-0.055em;
-  /* crop the bottom of the letters at the frame edge */
-  margin-bottom:-0.07em;
+  display:flex;
+  font-size:clamp(64px, 17.5vw, 290px);
+  font-weight:700;
+  line-height:.8;
+  letter-spacing:0;
   white-space:nowrap;
-  color:transparent;
-  background:linear-gradient(to bottom, rgba(238,240,243,0.34) 0%, rgba(238,240,243,0.1) 55%, rgba(238,240,243,0) 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  opacity:0;
-  transform:translateY(18%);
-  animation:wordmarkIn 2.4s var(--ease-soft) 1s forwards;
   transition:opacity .4s var(--ease), transform .6s var(--ease);
 }
 
-@keyframes wordmarkIn{
-  to{ opacity:1; transform:none; }
-}
+.wm-line{ display:flex; }
 
-/* Rare, short, monochrome slice glitch — a nod, not a gimmick */
-.wordmark::before,
-.wordmark::after{
-  content:attr(data-text);
-  position:absolute;
-  inset:0;
+.wm{
+  --fill:rgba(214,217,222,0.36);
+  position:relative;
+  display:inline-block;
+  margin-right:-0.055em;           /* letters lean into each other */
   color:transparent;
-  background:inherit;
+  background:
+    radial-gradient(ellipse 90% 40% at 35% 100%, rgba(255,255,255,0.32), transparent 72%),
+    radial-gradient(ellipse 60% 30% at 80% 92%, rgba(255,255,255,0.18), transparent 70%),
+    linear-gradient(var(--fill), var(--fill));
   -webkit-background-clip:text;
   background-clip:text;
+  transform:translateY(var(--y, 0));
   opacity:0;
-  animation:glitchSlice 9s steps(1, end) 4s infinite;
+  animation:wmIn 1.6s var(--ease-soft) calc(1s + var(--d, 0s)) forwards;
 }
 
-.wordmark::after{
-  animation-name:glitchSliceAlt;
-  animation-delay:4.06s;
+.wm:last-child{ margin-right:0; }
+
+@keyframes wmIn{
+  from{ opacity:0; transform:translateY(calc(var(--y, 0) + 0.06em)); filter:blur(8px); }
+  to{ opacity:1; transform:translateY(var(--y, 0)); filter:blur(0); }
 }
 
-@keyframes glitchSlice{
-  0%, 100%{ opacity:0; transform:none; clip-path:inset(0 0 0 0); }
-  1%{ opacity:1; transform:translateX(-0.035em); clip-path:inset(18% 0 58% 0); }
-  1.6%{ opacity:1; transform:translateX(0.02em); clip-path:inset(62% 0 12% 0); }
-  2.2%{ opacity:0; transform:none; }
-}
-
-@keyframes glitchSliceAlt{
-  0%, 100%{ opacity:0; transform:none; clip-path:inset(0 0 0 0); }
-  1%{ opacity:.8; transform:translateX(0.03em); clip-path:inset(40% 0 38% 0); }
-  1.5%{ opacity:0; transform:none; }
+/* a torn seam through one letter */
+.wm--tear::after{
+  content:"";
+  position:absolute;
+  top:-2%;
+  bottom:-2%;
+  left:46%;
+  width:.07em;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'><polyline points='5,0 3,7 6,13 4,21 7,28 4,36 6,43 3,51 6,58 4,66 7,73 4,81 6,88 3,95 5,100' fill='none' stroke='rgba(0,0,0,0.55)' stroke-width='1.4' vector-effect='non-scaling-stroke'/><polyline points='6,0 4,7 7,13 5,21 8,28 5,36 7,43 4,51 7,58 5,66 8,73 5,81 7,88 4,95 6,100' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='1' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat;
 }
 
 body.entering .wordmark{
-  animation:none;
   opacity:0;
-  transform:translateY(12%);
+  transform:translateY(8%);
+}
+
+@media (max-width:720px){
+  .intro-wordmark{ bottom:clamp(28px, 7vh, 64px); }
+
+  /* stacked, second line pushed right — set down, not aligned */
+  .wordmark{
+    flex-direction:column;
+    font-size:31vw;
+    line-height:.82;
+  }
+
+  .wm-line + .wm-line{ margin-left:.42em; margin-top:-.04em; }
 }
 
 .intro-center{
@@ -1321,4 +1322,9 @@ section{
 
   body.video-ready .intro video,
   .intro{ animation:none !important; }
+}
+
+/* keep the overlap across the two word halves on one line */
+@media (min-width:721px){
+  .wm-line:first-child .wm:last-child{ margin-right:-0.055em; }
 }
