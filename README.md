@@ -1,4 +1,5 @@
 # sonbahar — Website Direction
+python -m http.server 8080
 
 ## Core Direction
 - One-page website
