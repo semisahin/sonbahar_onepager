@@ -143,12 +143,13 @@ function fillPlaceholders(text, known) {
 function formatContractText(raw, title = "") {
   let text = raw.replace(/\r\n/g, "\n");
 
+  // drop empty comment separators before escaping, or they show up as text
+  text = text.replace(/^\s*<!--\s*-->\s*$/gm, "");
   text = escapeHtml(text);
   text = fillPlaceholders(text, {
     PRODUCER_ALIAS: "sonbahar",
     LICENSE_NAME: escapeHtml(title)
   });
-  text = text.replace(/^<!-- -->$/gm, "");
   text = text.replace(/\n{3,}/g, "\n\n");
   text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/\*(.*?)\*/g, "<em>$1</em>");
@@ -157,6 +158,8 @@ function formatContractText(raw, title = "") {
   let html = "";
   let inUl = false;
   let inOl = false;
+  let olKind = "";
+  let lastClause = 0;
 
   function closeLists() {
     if (inUl) {
@@ -196,10 +199,18 @@ function formatContractText(raw, title = "") {
     }
 
     if (/^\d+\.\s+/.test(line)) {
-      if (!inOl) {
+      // Keep the source numbering across blank lines. Indented items (or a
+      // number lower than the current clause) are sub-points: a, b, c.
+      const n = parseInt(line, 10);
+      const sub = /^\s/.test(lines[i]) || (lastClause > 0 && n <= lastClause);
+      const kind = sub ? "sub" : "clause";
+      if (!sub) lastClause = n;
+
+      if (!inOl || olKind !== kind) {
         closeLists();
-        html += "<ol>";
+        html += sub ? `<ol class="sub" type="a" start="${n}">` : `<ol start="${n}">`;
         inOl = true;
+        olKind = kind;
       }
       html += `<li>${line.replace(/^\d+\.\s+/, "")}</li>`;
       continue;
