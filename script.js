@@ -309,14 +309,38 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+/* Footage: show it only once it really plays. iOS can refuse autoplay
+   (Low Power Mode, data saver) — then the first touch starts it. */
 if (heroVideo) {
-  heroVideo.addEventListener("loadeddata", revealVideo, { once: true });
-  heroVideo.addEventListener("canplay", revealVideo, { once: true });
+  heroVideo.muted = true;
+  heroVideo.addEventListener("playing", revealVideo, { once: true });
+
+  const tryPlay = () => {
+    const attempt = heroVideo.play();
+    if (attempt && attempt.catch) attempt.catch(() => {});
+  };
+
+  tryPlay();
+  heroVideo.addEventListener("canplay", tryPlay, { once: true });
+
+  const playOnGesture = () => {
+    if (heroVideo.paused) tryPlay();
+    ["touchstart", "pointerdown", "keydown"].forEach((type) =>
+      window.removeEventListener(type, playOnGesture)
+    );
+  };
+  ["touchstart", "pointerdown", "keydown"].forEach((type) =>
+    window.addEventListener(type, playOnGesture, { passive: true })
+  );
+
+  // coming back to the tab, iOS sometimes leaves it paused
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && heroVideo.paused && !introUnlocked) tryPlay();
+  });
 }
 
 window.addEventListener("load", () => {
   window.scrollTo(0, 0);
-  setTimeout(revealVideo, 180);
 });
 
 enterArrow.addEventListener("click", goToPlayer);
