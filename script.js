@@ -44,17 +44,27 @@ let entering = false;
 function enterSite() {
   if (introUnlocked || entering) return;
   entering = true;
-  body.classList.add("entering");
+
+  const player = document.getElementById("player");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion) {
+    unlockIntro();
+    player.scrollIntoView({ behavior: "instant", block: "start" });
+    entering = false;
+    return;
+  }
+
+  // hard cut: one bright frame, jump while it covers the screen, let it decay
+  body.classList.add("cutting");
 
   setTimeout(() => {
     unlockIntro();
-    document.getElementById("player").scrollIntoView({ behavior: "smooth", block: "start" });
-
-    setTimeout(() => {
-      body.classList.remove("entering");
-      entering = false;
-    }, 650);
-  }, 140);
+    player.scrollIntoView({ behavior: "instant", block: "start" });
+    updateHeaderVisibility();
+    body.classList.remove("cutting");
+    entering = false;
+  }, 80);
 }
 
 function goToPlayer(event) {

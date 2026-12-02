@@ -296,9 +296,15 @@ body.video-ready .intro video{
   gap:22px;
 }
 
+/* top-left corner: the frame is held by its corners, the centre stays empty */
 .opener{
+  position:absolute;
+  top:calc(var(--safe-top) + clamp(22px, 4vh, 40px));
+  left:var(--edge);
+  z-index:5;
   font-size:13px;
   color:#fff;
+  pointer-events:none;
   user-select:none;
   opacity:0;
   animation:fadeIn 1.6s var(--ease-soft) .5s forwards;
@@ -344,6 +350,22 @@ body.entering .wordmark{
   animation:none;
   opacity:0;
   transition:opacity .25s var(--ease);
+}
+
+/* The entrance is a cut, not a fade: one bright frame, then the store */
+.cut{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:#fff;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s var(--ease-out);
+}
+
+body.cutting .cut{
+  opacity:.92;
+  transition:none;
 }
 
 /* As you scroll away, the footage sinks back */
@@ -1029,4 +1051,13 @@ section{
 
   body.video-ready .intro video,
   .intro{ animation:none !important; }
+
+  .cut{ display:none; }
+}
+
+/* once the header carries the name, the intro corners step aside (no double SONBAHAR) */
+.site-header.visible ~ .intro .wordmark,
+.site-header.visible ~ .intro .opener{
+  animation:none;
+  opacity:0;
 }

@@ -20,6 +20,10 @@ python -m http.server 8080
 - Intro footage in black and white, visible film grain
 - Header is just type (no bar, no capsule), inverts over light content
 - Buttons and tiles are outlines that invert to white on hover/press
+- Intro is held by its corners: ARCHIVE top-left, SONBAHAR bottom-left, only the arrow in the centre
+- Entering is a hard cut: one bright frame, then the store (no fade, no smooth scroll); reduced-motion users get a plain jump
+- The intro video has an audio track, but the site stays silent (decided: no sound toggle)
+- License cards stay as they are (decided: no comparison table)
 
 ## Overall Brand / Mood
 - Very dark, moody, restrained visual language
