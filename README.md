@@ -25,8 +25,9 @@ python -m http.server 8080
 - UI should feel modern, but not try-hard
 
 ## Current Typography Direction
-- Main UI/body font: **Inter**
-- Headings / labels / navigation / brand: **Manrope**
+- Main UI/body/headings/brand: **Geist**
+- Micro-labels, navigation, section labels, specs, metadata: **Geist Mono**
+- Mono labels give the "archive / index" feel without decoration
 - Typography should stay modern, clean, and neutral
 - CAPS should be used selectively, not everywhere
 

@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#010101" />
+  <meta name="color-scheme" content="dark" />
   <title>sonbahar</title>
   <meta name="description" content="Beat store and license information by sonbahar." />
   <meta property="og:title" content="sonbahar" />
@@ -10,7 +12,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="intro-locked">
@@ -45,8 +47,8 @@
 
         <a class="scroll-link" href="#player" id="enterArrow" aria-label="Enter">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 4.75V17.25" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M6.75 12.5L12 17.75L17.25 12.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 4.75V17.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M6.75 12.5L12 17.75L17.25 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
       </div>
@@ -56,10 +58,14 @@
   </section>
 
   <main>
-    <section id="player" class="player-section">
+    <section id="player" class="player-section" aria-labelledby="storeTitle">
       <div class="container">
-        <p class="player-label">Store</p>
-        <div class="player-shell">
+        <div class="section-head" data-reveal>
+          <span class="section-index">01</span>
+          <h2 class="section-title" id="storeTitle">Store</h2>
+        </div>
+
+        <div class="player-shell" data-reveal>
           <div class="player-inner">
             <iframe
               class="player-frame"
@@ -68,250 +74,252 @@
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               title="BeatStars Player"
-            >
-              -- none --
-            </iframe>
+            ></iframe>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="licenses" class="licenses">
+    <section id="licenses" class="licenses" aria-labelledby="licensesTitle">
       <div class="container">
-        <div class="section-shell">
-          <p class="section-label">Licenses</p>
+        <div class="section-head" data-reveal>
+          <span class="section-index">02</span>
+          <h2 class="section-title" id="licensesTitle">Licenses</h2>
+          <span class="section-hint" aria-hidden="true">Swipe</span>
+        </div>
 
-          <div class="license-grid">
-            <article class="license-card">
-              <div class="license-top">
-                <div>
-                  <h3 class="license-name">Basic License</h3>
-                  <p class="license-type">Regular</p>
-                </div>
-                <div class="license-price">$49</div>
+        <div class="license-grid" data-reveal>
+          <article class="license-card" style="--i:0">
+            <div class="license-top">
+              <div>
+                <h3 class="license-name">Basic</h3>
+                <p class="license-type">Regular</p>
               </div>
+              <div class="license-price">$49</div>
+            </div>
 
-              <div class="license-includes">
-                <span class="tag">MP3</span>
-                <span class="tag">WAV</span>
-              </div>
+            <ul class="license-includes" aria-label="Included files">
+              <li class="tag">MP3</li>
+              <li class="tag">WAV</li>
+            </ul>
 
-              <div class="license-specs">
-                <div class="license-spec">
-                  <span class="license-spec-label">Copies</span>
-                  <span class="license-spec-value">Up to 2,000</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Streams</span>
-                  <span class="license-spec-value">500,000 audio streams</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Videos</span>
-                  <span class="license-spec-value">1 music video</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Radio</span>
-                  <span class="license-spec-value">2 stations</span>
-                </div>
+            <dl class="license-specs">
+              <div class="license-spec">
+                <dt class="license-spec-label">Copies</dt>
+                <dd class="license-spec-value">Up to 2,000</dd>
               </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Streams</dt>
+                <dd class="license-spec-value">500,000</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Videos</dt>
+                <dd class="license-spec-value">1 music video</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Radio</dt>
+                <dd class="license-spec-value">2 stations</dd>
+              </div>
+            </dl>
 
-              <div class="license-actions">
-                <button class="btn contract-button" data-contract="contracts/basic.txt" data-title="Basic License">
-                  View Contract
-                </button>
-              </div>
-            </article>
+            <div class="license-actions">
+              <button type="button" class="btn contract-button" data-contract="contracts/basic.txt" data-title="Basic License">
+                View Contract
+              </button>
+            </div>
+          </article>
 
-            <article class="license-card">
-              <div class="license-top">
-                <div>
-                  <h3 class="license-name">Premium License</h3>
-                  <p class="license-type">Regular</p>
-                </div>
-                <div class="license-price">$149</div>
+          <article class="license-card" style="--i:1">
+            <div class="license-top">
+              <div>
+                <h3 class="license-name">Premium</h3>
+                <p class="license-type">Regular</p>
               </div>
+              <div class="license-price">$149</div>
+            </div>
 
-              <div class="license-includes">
-                <span class="tag">Stems</span>
-                <span class="tag">MP3</span>
-                <span class="tag">WAV</span>
-              </div>
+            <ul class="license-includes" aria-label="Included files">
+              <li class="tag">MP3</li>
+              <li class="tag">WAV</li>
+              <li class="tag">Stems</li>
+            </ul>
 
-              <div class="license-specs">
-                <div class="license-spec">
-                  <span class="license-spec-label">Copies</span>
-                  <span class="license-spec-value">Up to 3,000</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Streams</span>
-                  <span class="license-spec-value">500,000 audio streams</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Videos</span>
-                  <span class="license-spec-value">1 music video</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Radio</span>
-                  <span class="license-spec-value">2 stations</span>
-                </div>
+            <dl class="license-specs">
+              <div class="license-spec">
+                <dt class="license-spec-label">Copies</dt>
+                <dd class="license-spec-value">Up to 3,000</dd>
               </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Streams</dt>
+                <dd class="license-spec-value">500,000</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Videos</dt>
+                <dd class="license-spec-value">1 music video</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Radio</dt>
+                <dd class="license-spec-value">2 stations</dd>
+              </div>
+            </dl>
 
-              <div class="license-actions">
-                <button class="btn contract-button" data-contract="contracts/premium.txt" data-title="Premium License">
-                  View Contract
-                </button>
-              </div>
-            </article>
+            <div class="license-actions">
+              <button type="button" class="btn contract-button" data-contract="contracts/premium.txt" data-title="Premium License">
+                View Contract
+              </button>
+            </div>
+          </article>
 
-            <article class="license-card">
-              <div class="license-top">
-                <div>
-                  <h3 class="license-name">Unlimited License</h3>
-                  <p class="license-type">Regular</p>
-                </div>
-                <div class="license-price">$249</div>
+          <article class="license-card" style="--i:2">
+            <div class="license-top">
+              <div>
+                <h3 class="license-name">Unlimited</h3>
+                <p class="license-type">Regular</p>
               </div>
+              <div class="license-price">$249</div>
+            </div>
 
-              <div class="license-includes">
-                <span class="tag">Stems</span>
-                <span class="tag">MP3</span>
-                <span class="tag">WAV</span>
-              </div>
+            <ul class="license-includes" aria-label="Included files">
+              <li class="tag">MP3</li>
+              <li class="tag">WAV</li>
+              <li class="tag">Stems</li>
+            </ul>
 
-              <div class="license-specs">
-                <div class="license-spec">
-                  <span class="license-spec-label">Copies</span>
-                  <span class="license-spec-value">Unlimited</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Streams</span>
-                  <span class="license-spec-value">Unlimited audio streams</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Videos</span>
-                  <span class="license-spec-value">1 music video</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Radio</span>
-                  <span class="license-spec-value">Unlimited stations</span>
-                </div>
+            <dl class="license-specs">
+              <div class="license-spec">
+                <dt class="license-spec-label">Copies</dt>
+                <dd class="license-spec-value">Unlimited</dd>
               </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Streams</dt>
+                <dd class="license-spec-value">Unlimited</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Videos</dt>
+                <dd class="license-spec-value">1 music video</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Radio</dt>
+                <dd class="license-spec-value">Unlimited</dd>
+              </div>
+            </dl>
 
-              <div class="license-actions">
-                <button class="btn contract-button" data-contract="contracts/unlimited.txt" data-title="Unlimited License">
-                  View Contract
-                </button>
-              </div>
-            </article>
+            <div class="license-actions">
+              <button type="button" class="btn contract-button" data-contract="contracts/unlimited.txt" data-title="Unlimited License">
+                View Contract
+              </button>
+            </div>
+          </article>
 
-            <article class="license-card">
-              <div class="license-top">
-                <div>
-                  <h3 class="license-name">Exclusive License</h3>
-                  <p class="license-type">Exclusive</p>
-                </div>
-                <div class="license-price">Offer Only</div>
+          <article class="license-card license-card--exclusive" style="--i:3">
+            <div class="license-top">
+              <div>
+                <h3 class="license-name">Exclusive</h3>
+                <p class="license-type">Exclusive</p>
               </div>
+              <div class="license-price license-price--text">On request</div>
+            </div>
 
-              <div class="license-includes">
-                <span class="tag">MP3</span>
-                <span class="tag">Stems</span>
-                <span class="tag">WAV</span>
-              </div>
+            <ul class="license-includes" aria-label="Included files">
+              <li class="tag">MP3</li>
+              <li class="tag">WAV</li>
+              <li class="tag">Stems</li>
+            </ul>
 
-              <div class="license-specs">
-                <div class="license-spec">
-                  <span class="license-spec-label">Copies</span>
-                  <span class="license-spec-value">Unlimited</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Streams</span>
-                  <span class="license-spec-value">Unlimited audio streams</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Videos</span>
-                  <span class="license-spec-value">Unlimited music videos</span>
-                </div>
-                <div class="license-spec">
-                  <span class="license-spec-label">Radio</span>
-                  <span class="license-spec-value">Unlimited stations</span>
-                </div>
+            <dl class="license-specs">
+              <div class="license-spec">
+                <dt class="license-spec-label">Copies</dt>
+                <dd class="license-spec-value">Unlimited</dd>
               </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Streams</dt>
+                <dd class="license-spec-value">Unlimited</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Videos</dt>
+                <dd class="license-spec-value">Unlimited</dd>
+              </div>
+              <div class="license-spec">
+                <dt class="license-spec-label">Radio</dt>
+                <dd class="license-spec-value">Unlimited</dd>
+              </div>
+            </dl>
 
-              <div class="license-actions">
-                <button class="btn contract-button" data-contract="contracts/exclusive.txt" data-title="Exclusive License">
-                  View Contract
-                </button>
-                <a class="btn btn-primary" href="mailto:son6ahar@gmail.com?subject=Exclusive%20License%20Inquiry">
-                  Inquire
-                </a>
-              </div>
-            </article>
-          </div>
+            <div class="license-actions">
+              <button type="button" class="btn contract-button" data-contract="contracts/exclusive.txt" data-title="Exclusive License">
+                View Contract
+              </button>
+              <a class="btn btn-primary" href="mailto:son6ahar@gmail.com?subject=Exclusive%20License%20Inquiry">
+                Inquire
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="elsewhere" id="elsewhere" aria-label="Elsewhere">
+    <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhereTitle">
       <div class="container">
-        <div class="elsewhere-shell">
-          <p class="elsewhere-label">Elsewhere</p>
-
-          <div class="elsewhere-links">
-            <a
-              class="elsewhere-link"
-              href="https://instagram.com/son6ahar"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Instagram
-            </a>
-
-            <a
-              class="elsewhere-link"
-              href="https://www.youtube.com/channel/UC1PfXVuJNqLwGBdEf30yN0A"
-              target="_blank"
-              rel="noreferrer"
-            >
-              YouTube
-            </a>
-
-            <a
-              class="elsewhere-link"
-              href="https://open.spotify.com/intl-de/artist/6bBRq8QmlMHusEXyQNVt6f?si=HOwv988LQ_uJZplW8_ViDg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Spotify
-            </a>
-
-            <a
-              class="elsewhere-link"
-              href="mailto:son6ahar@gmail.com"
-            >
-              Email
-            </a>
-          </div>
+        <div class="section-head" data-reveal>
+          <span class="section-index">03</span>
+          <h2 class="section-title" id="elsewhereTitle">Elsewhere</h2>
         </div>
+
+        <ul class="elsewhere-links" data-reveal>
+          <li style="--i:0">
+            <a class="elsewhere-link" href="https://instagram.com/son6ahar" target="_blank" rel="noreferrer">
+              <span class="elsewhere-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.9" stroke="currentColor" stroke-width="1.5"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor"/></svg>
+              </span>
+              <span class="elsewhere-name">Instagram</span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a class="elsewhere-link" href="https://www.youtube.com/channel/UC1PfXVuJNqLwGBdEf30yN0A" target="_blank" rel="noreferrer">
+              <span class="elsewhere-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.75" y="5.5" width="18.5" height="13" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M10.25 9.4v5.2L14.75 12z" fill="currentColor"/></svg>
+              </span>
+              <span class="elsewhere-name">YouTube</span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <a class="elsewhere-link" href="https://open.spotify.com/intl-de/artist/6bBRq8QmlMHusEXyQNVt6f?si=HOwv988LQ_uJZplW8_ViDg" target="_blank" rel="noreferrer">
+              <span class="elsewhere-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.75" stroke="currentColor" stroke-width="1.5"/><path d="M7.4 9.7c3.2-.9 6.6-.6 9.4.9M7.9 12.6c2.6-.7 5.3-.5 7.6.8M8.5 15.4c2-.5 4-.3 5.7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="elsewhere-name">Spotify</span>
+            </a>
+          </li>
+          <li style="--i:3">
+            <a class="elsewhere-link" href="mailto:son6ahar@gmail.com">
+              <span class="elsewhere-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.25" y="5.5" width="17.5" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 7.5l7.5 5.25 7.5-5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="elsewhere-name">Email</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="contact" id="contact">
+    <footer class="contact" id="contact">
       <div class="container">
         <div class="contact-wrap">
-          <div class="contact-left">
-            © <span id="year"></span> sonbahar
-          </div>
+          <span>© <span id="year"></span> sonbahar</span>
+          <a href="#player" class="contact-top">Back to top</a>
         </div>
       </div>
-    </section>
+    </footer>
   </main>
 
   <div class="modal" id="contractModal" aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-grabber" aria-hidden="true"></div>
       <div class="modal-header">
         <h2 class="modal-title" id="modalTitle">Contract</h2>
-        <button class="modal-close" id="modalClose" aria-label="Close contract">×</button>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close contract">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="modal-body">
         <div class="contract-note">

@@ -170,12 +170,18 @@ function formatContractText(raw) {
   return html || "<p class='error'>No contract content found.</p>";
 }
 
+let lastFocused = null;
+let modalClearTimer = null;
+
 async function openContract(path, title) {
+  clearTimeout(modalClearTimer);
+  lastFocused = document.activeElement;
   modalTitle.textContent = title;
   contractContent.innerHTML = `<p class="loading">Loading contract...</p>`;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   body.classList.add("modal-open");
+  modalClose.focus({ preventScroll: true });
 
   try {
     const response = await fetch(path);
@@ -194,8 +200,15 @@ async function openContract(path, title) {
 function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-  contractContent.innerHTML = "";
   body.classList.remove("modal-open");
+
+  // clear only after the close animation, so the panel doesn't flash empty
+  modalClearTimer = setTimeout(() => {
+    contractContent.innerHTML = "";
+    modal.querySelector(".modal-body").scrollTop = 0;
+  }, 600);
+
+  if (lastFocused) lastFocused.focus({ preventScroll: true });
 }
 
 contractButtons.forEach((button) => {
@@ -236,3 +249,69 @@ window.addEventListener("keydown", preventKeysIfLocked, { passive: false });
 window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
 
 updateHeaderVisibility();
+
+/* Reveal sections softly as they come into view */
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealItems = document.querySelectorAll("[data-reveal]");
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  body.classList.add("reveal-ready");
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
+
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
+/* Mark the nav link of the section currently in view */
+const navLinks = document.querySelectorAll(".nav a");
+const navSections = [...navLinks]
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && navSections.length) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+
+  navSections.forEach((section) => navObserver.observe(section));
+}
+
+/* Short last section can't reach the middle of the viewport — mark it at page end */
+window.addEventListener(
+  "scroll",
+  () => {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (!atEnd || !navLinks.length) return;
+    navLinks.forEach((link, i) => link.classList.toggle("is-active", i === navLinks.length - 1));
+  },
+  { passive: true }
+);
+
+/* Soft light on the social tiles that follows the pointer (mouse/trackpad only) */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".elsewhere-icon").forEach((icon) => {
+    icon.addEventListener("pointermove", (event) => {
+      const rect = icon.getBoundingClientRect();
+      icon.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      icon.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    });
+  });
+}
