@@ -90,10 +90,40 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;");
 }
 
-function formatContractText(raw) {
+/* Template fields: some are known up front, the rest are filled in at checkout */
+const PLACEHOLDER_LABELS = {
+  CONTRACT_DATE: "Date",
+  CUSTOMER_ALIAS: "Artist name",
+  CUSTOMER_FULLNAME: "Artist full name",
+  CUSTOMER_ADDRESS: "Artist address",
+  PRODUCT_OWNER_FULLNAME: "Producer full name",
+  PRODUCT_TITLE: "Beat title",
+  PRODUCT_PRICE: "Price",
+  PRODUCT_PRICE_WORD: "Price in words",
+  STATE_PROVINCE_COUNTRY: "Jurisdiction",
+  PUBLISHING_RIGHTS: "Publishing split",
+  SAMPLES_DEFINITION: "Samples clause",
+  FILE_TYPE: "File types"
+};
+
+function fillPlaceholders(text, known) {
+  return text.replace(/\{([A-Z_]+)\}/g, (match, key) => {
+    if (known[key]) return known[key];
+    const label =
+      PLACEHOLDER_LABELS[key] ||
+      key.toLowerCase().replace(/_/g, " ").replace(/^\w/, (ch) => ch.toUpperCase());
+    return `<span class="ph">${label}</span>`;
+  });
+}
+
+function formatContractText(raw, title = "") {
   let text = raw.replace(/\r\n/g, "\n");
 
   text = escapeHtml(text);
+  text = fillPlaceholders(text, {
+    PRODUCER_ALIAS: "sonbahar",
+    LICENSE_NAME: escapeHtml(title)
+  });
   text = text.replace(/^<!-- -->$/gm, "");
   text = text.replace(/\n{3,}/g, "\n\n");
   text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
@@ -170,6 +200,17 @@ function formatContractText(raw) {
   return html || "<p class='error'>No contract content found.</p>";
 }
 
+const modalBody = document.getElementById("modalBody");
+const modalProgress = document.getElementById("modalProgress");
+
+function updateModalProgress() {
+  const max = modalBody.scrollHeight - modalBody.clientHeight;
+  const progress = max > 0 ? modalBody.scrollTop / max : 0;
+  modalProgress.style.transform = `scaleX(${progress})`;
+}
+
+modalBody.addEventListener("scroll", updateModalProgress, { passive: true });
+
 let lastFocused = null;
 let modalClearTimer = null;
 
@@ -181,7 +222,7 @@ async function openContract(path, title) {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   body.classList.add("modal-open");
-  modalClose.focus({ preventScroll: true });
+  modal.querySelector(".modal-panel").focus({ preventScroll: true });
 
   try {
     const response = await fetch(path);
@@ -191,7 +232,8 @@ async function openContract(path, title) {
     }
 
     const text = await response.text();
-    contractContent.innerHTML = formatContractText(text);
+    contractContent.innerHTML = formatContractText(text, title);
+    updateModalProgress();
   } catch (error) {
     contractContent.innerHTML = `<p class="error">Could not load this contract.</p>`;
   }
@@ -205,7 +247,8 @@ function closeModal() {
   // clear only after the close animation, so the panel doesn't flash empty
   modalClearTimer = setTimeout(() => {
     contractContent.innerHTML = "";
-    modal.querySelector(".modal-body").scrollTop = 0;
+    modalBody.scrollTop = 0;
+    updateModalProgress();
   }, 600);
 
   if (lastFocused) lastFocused.focus({ preventScroll: true });
@@ -314,4 +357,15 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       icon.style.setProperty("--my", `${event.clientY - rect.top}px`);
     });
   });
+}
+
+/* Player: show a quiet skeleton until the store has loaded */
+const playerInner = document.getElementById("playerInner");
+const playerFrame = document.getElementById("playerFrame");
+
+if (playerInner && playerFrame) {
+  const showPlayer = () => playerInner.classList.remove("is-loading");
+  playerFrame.addEventListener("load", () => setTimeout(showPlayer, 250), { once: true });
+  // never leave the skeleton up if the load event is missed
+  setTimeout(showPlayer, 8000);
 }

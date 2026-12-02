@@ -14,11 +14,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.player-inner.is-loading .player-frame{opacity:1}.player-skeleton{display:none}</style></noscript>
 </head>
 <body class="intro-locked">
 
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="#top" class="brand">SONBAHAR</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#player">Beats</a>
@@ -66,12 +67,19 @@
         </div>
 
         <div class="player-shell" data-reveal>
-          <div class="player-inner">
+          <div class="player-inner is-loading" id="playerInner">
+            <div class="player-skeleton" aria-hidden="true">
+              <div class="sk-head">
+                <span class="sk-art"></span>
+                <span class="sk-lines"><i></i><i></i></span>
+              </div>
+              <div class="sk-rows"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
             <iframe
+              id="playerFrame"
               class="player-frame"
               src="https://player.beatstars.com/?storeId=150956"
               width="100%"
-              loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               title="BeatStars Player"
             ></iframe>
@@ -321,7 +329,8 @@
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         </button>
       </div>
-      <div class="modal-body">
+      <div class="modal-progress" aria-hidden="true"><span id="modalProgress"></span></div>
+      <div class="modal-body" id="modalBody">
         <div class="contract-note">
           Contract preview template. Final agreement details are provided at checkout.
         </div>
